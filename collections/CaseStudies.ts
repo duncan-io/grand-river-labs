@@ -61,7 +61,7 @@ export const CaseStudies: CollectionConfig = {
       type: "text",
       admin: {
         description:
-          "Anonymous descriptor shown on the card, e.g. Midwest HVAC consolidator · 38 brands.",
+          "Anonymous descriptor shown on the card, e.g. Multi-location roofing contractor · 4 offices.",
       },
     },
     {
@@ -83,7 +83,7 @@ export const CaseStudies: CollectionConfig = {
       type: "text",
       admin: {
         description:
-          "Supporting context, e.g. FY2024 to FY2025.",
+          "Supporting context, e.g. Measured over 12 months.",
       },
     },
     {

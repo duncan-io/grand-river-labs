@@ -7,13 +7,13 @@ import type { CaseStudy } from "@/payload-types";
 import { Arrow } from "./icons";
 import "./work-page.css";
 
-// Named orgs come from testimonial roles ("Owner · Paint To Life"); studies
-// contribute their anonymous client descriptor.
-function clientNames(studies: CaseStudy[]) {
-  const names = [
-    ...testimonials.map((item) => item.role.split(" · ").at(-1)?.trim()),
-    ...studies.map((study) => study.clientLabel?.trim()),
-  ].filter((name): name is string => Boolean(name));
+// Named orgs come from testimonial roles ("Owner · Paint To Life"). Study
+// descriptors stay out: they're anonymous, and one is Duncan's in-house role,
+// not a client.
+function clientNames() {
+  const names = testimonials
+    .map((item) => item.role.split(" · ").at(-1)?.trim())
+    .filter((name): name is string => Boolean(name));
 
   return [...new Set(names)];
 }
@@ -41,7 +41,7 @@ function StudyStat({ study }: { study: CaseStudy }) {
 export function WorkPageContent({ studies }: { studies: CaseStudy[] }) {
   const [featured, ...rest] = studies;
   const headline = studies.find((study) => study.resultStat);
-  const clients = clientNames(studies);
+  const clients = clientNames();
   const [leadQuote, ...otherQuotes] = testimonials;
   const featuredImage =
     featured && isMedia(featured.featuredImage) ? featured.featuredImage : null;
@@ -56,8 +56,8 @@ export function WorkPageContent({ studies }: { studies: CaseStudy[] }) {
               Work that moved the number.
             </h1>
             <p className="section-copy work-hero__copy">
-              What was broken, what we changed, and what the owners we worked
-              with say about it.
+              What was broken, what changed, and what the owners I&apos;ve
+              worked with say about it.
             </p>
           </div>
           {headline ? (

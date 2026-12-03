@@ -63,6 +63,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/whitelabel", destination: "/white-label", permanent: true },
+      {
+        source: "/case-studies/38-hvac-brand-sites",
+        destination: "/case-studies/multi-brand-home-services-sites",
+        permanent: true,
+      },
       { source: "/analytics", destination: "/lead-system", permanent: true },
       {
         source: "/marketing-advisory/:slug*",

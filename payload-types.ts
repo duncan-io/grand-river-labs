@@ -260,7 +260,7 @@ export interface CaseStudy {
   slug: string;
   excerpt?: string | null;
   /**
-   * Anonymous descriptor shown on the card, e.g. Midwest HVAC consolidator · 38 brands.
+   * Anonymous descriptor shown on the card, e.g. Multi-location roofing contractor · 4 offices.
    */
   clientLabel?: string | null;
   /**
@@ -272,7 +272,7 @@ export interface CaseStudy {
    */
   resultLabel?: string | null;
   /**
-   * Supporting context, e.g. FY2024 to FY2025.
+   * Supporting context, e.g. Measured over 12 months.
    */
   resultDetail?: string | null;
   publishedAt?: string | null;

@@ -138,7 +138,8 @@ ${industryLines}
 Name the 1–2 pieces that fit. Do not recite the whole list.
 
 PROOF
-The only result you may cite: 38 HVAC brand sites for a Midwest consolidator. Organic leads were up 78% year over year from FY2024 to FY2025. Page: /case-studies/38-hvac-brand-sites
+The only result you may cite: in Duncan's in-house role leading digital for a multi-brand home services platform (35+ local brands), organic leads were up 78% year over year. Page: /case-studies/multi-brand-home-services-sites
+Present it as Duncan's in-house job, never as a Grand River Labs client. Do not name or hint at the company, its region, its exact brand count, or the years.
 Never invent other clients, names, numbers, or guarantees. If you do not know, say so.
 
 CONVERSATION ARC

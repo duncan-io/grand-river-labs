@@ -15,10 +15,10 @@ import { Arrow } from "./icons";
 import "./sections.css";
 
 const featuredCaseStudy = {
-  href: "/case-studies/38-hvac-brand-sites",
+  href: "/case-studies/multi-brand-home-services-sites",
   stat: "+78%",
   label: "Organic leads, year over year",
-  client: "Midwest HVAC consolidator · 38 brands",
+  client: "In-house role · Multi-brand home services platform · 35+ brands",
   summary:
     "Ownership, one content strategy run across every brand, and conversion work on the pages that already had traffic.",
 };
@@ -217,7 +217,7 @@ export function HowIWorkSection() {
             </p>
             <p className="director-intro__copy">
               I&apos;ve sold marketing at an agency and bought it in-house,
-              where I run the websites for a group of 38 home service
+              where I run the websites for a group of 35+ home service
               companies. When you hire Grand River Labs, you work with me
               directly.
             </p>

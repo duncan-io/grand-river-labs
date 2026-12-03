@@ -1,19 +1,14 @@
-import { readFileSync } from 'node:fs'
-import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 import { MigrateUpArgs, MigrateDownArgs, sql } from '@payloadcms/db-postgres'
-import {
-  convertMarkdownToLexical,
-  editorConfigFactory,
-} from '@payloadcms/richtext-lexical'
 import type { Payload, PayloadRequest } from 'payload'
+import {
+  IN_HOUSE_STUDY_SLUG,
+  inHouseStudyContent,
+  inHouseStudyFields,
+} from '../content/case-studies/in-house-study'
 
-const CASE_STUDY_SLUG = '38-hvac-brand-sites'
-const CASE_STUDY_TITLE = 'Organic leads up 78% across 38 HVAC brand sites'
-const CASE_STUDY_EXCERPT =
-  'I took over digital for 38 brand websites owned by a Midwest HVAC consolidator group. Across one fiscal year — FY2024 to FY2025 — organic leads grew 78% year over year. The result came from a year of disciplined work: ownership, an audit, one content strategy executed 38 times, a repaired technical floor, deliberate internal linking, and conversion work on the pages that already had traffic.'
-
-export async function seedHvacCaseStudy({
+// Seeds the in-house case study on a fresh database. Existing databases got the
+// original wording here; 20261203_120000_reframe_in_house_study updates them.
+export async function seedInHouseCaseStudy({
   payload,
   req,
 }: {
@@ -28,23 +23,12 @@ export async function seedHvacCaseStudy({
     req,
     where: {
       slug: {
-        equals: CASE_STUDY_SLUG,
+        equals: IN_HOUSE_STUDY_SLUG,
       },
     },
   })
 
   if (existing.docs.length > 0) return
-
-  const markdown = readFileSync(
-    path.join(
-      path.dirname(fileURLToPath(import.meta.url)),
-      '../content/case-studies/38-hvac-brand-sites.md',
-    ),
-    'utf8',
-  )
-  const editorConfig = await editorConfigFactory.default({
-    config: payload.config,
-  })
 
   await payload.create({
     collection: 'case-studies',
@@ -52,17 +36,8 @@ export async function seedHvacCaseStudy({
     overrideAccess: true,
     req,
     data: {
-      title: CASE_STUDY_TITLE,
-      slug: CASE_STUDY_SLUG,
-      excerpt: CASE_STUDY_EXCERPT,
-      clientLabel: 'Midwest HVAC consolidator · 38 brands',
-      resultStat: '+78%',
-      resultLabel: 'Organic leads, year over year',
-      resultDetail: 'FY2024 to FY2025.',
-      content: convertMarkdownToLexical({ editorConfig, markdown }),
-      metaTitle: CASE_STUDY_TITLE,
-      metaDescription:
-        'Organic leads grew 78% year over year across 38 HVAC brand websites, from FY2024 to FY2025.',
+      ...inHouseStudyFields,
+      content: await inHouseStudyContent(payload),
       _status: 'published',
     },
   })
@@ -135,7 +110,7 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   ALTER TABLE "payload_locked_documents_rels" ADD CONSTRAINT "payload_locked_documents_rels_case_studies_fk" FOREIGN KEY ("case_studies_id") REFERENCES "public"."case_studies"("id") ON DELETE cascade ON UPDATE no action;
   CREATE INDEX "payload_locked_documents_rels_case_studies_id_idx" ON "payload_locked_documents_rels" USING btree ("case_studies_id");`)
 
-  await seedHvacCaseStudy({ payload, req })
+  await seedInHouseCaseStudy({ payload, req })
 }
 
 export async function down({ db, payload, req }: MigrateDownArgs): Promise<void> {

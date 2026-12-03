@@ -1,16 +1,16 @@
-**The short version:** I took over digital for 38 brand websites owned by a Midwest HVAC consolidator group. Across one fiscal year — FY2024 to FY2025 — organic leads grew 78% year over year. The result came from a year of disciplined work: ownership, an audit, one content strategy executed 38 times, a repaired technical floor, deliberate internal linking, and conversion work on the pages that already had traffic.
+**The short version:** In my in-house role, I lead digital for a multi-brand home services platform: more than 35 local brands, each with its own website. Over one year, organic leads grew 78% year over year. This isn't a Grand River Labs client project. It's the job I do every day, and it's where the playbook I bring to clients comes from. The result came from a year of disciplined work: ownership, an audit, one content strategy executed across every brand, a repaired technical floor, deliberate internal linking, and conversion work on the pages that already had traffic.
 
 This is what that looks like in order, and why the order is the part most portfolios get wrong.
 
-## The client, in the terms I can share
+## The company, in the terms I can share
 
-An HVAC consolidator group: a company that acquires established heating, cooling, and plumbing contractors across a region, keeps the local brand names customers already trust, and operates them as a portfolio. Thirty-eight brands, each with its own domain, its own service pages, its own reviews, and its own local reputation.
+A multi-brand home services platform: a company that acquires established local contractors, keeps the brand names customers already trust, and operates them as a portfolio. More than 35 brands, each with its own domain, its own service pages, its own reviews, and its own local reputation.
 
-The client is not named here. The number is the point, not the logo. Results are reported as a percentage at the client's request.
+The company isn't named here, and results are shown as a percentage rather than raw counts. It's my employer, and the underlying numbers are theirs.
 
-## The problem consolidators inherit
+## The problem multi-brand portfolios inherit
 
-Roll-ups happen fast. What gets acquired is a company that is good at installing furnaces — not a company that is good at running a website. So the portfolio arrives with a predictable set of defects:
+Roll-ups happen fast. What gets acquired is a company that is good at the trade — not a company that is good at running a website. So the portfolio arrives with a predictable set of defects:
 
 - Dozens of sites built by dozens of different agencies, or by a cousin, or by nobody
 - Service pages that duplicate each other across brands in overlapping metros
@@ -22,15 +22,15 @@ None of it is dramatic on its own. All of it compounds — because in a portfoli
 
 ## What I did
 
-### 1. Took single ownership of all 38 websites
+### 1. Took single ownership of every brand website
 
-Before any tactic, one person had to be accountable for the whole surface. Distributed ownership is how portfolios end up with 38 half-finished roadmaps and no decisions. One owner means one backlog, one set of standards, and someone who can say no.
+Before any tactic, one person had to be accountable for the whole surface. Distributed ownership is how portfolios end up with dozens of half-finished roadmaps and no decisions. One owner means one backlog, one set of standards, and someone who can say no.
 
 ### 2. Built one content strategy, executed at brand level
 
-Not 38 strategies. One architecture applied 38 times: which page types earn a place on every domain, which queries each brand should own, where metros overlap, and how each brand differentiates instead of competing with its own siblings for the same search.
+Not one strategy per brand. One architecture applied to every brand: which page types earn a place on every domain, which queries each brand should own, where metros overlap, and how each brand differentiates instead of competing with its own siblings for the same search.
 
-This is the piece consolidators usually skip. They treat each acquired site as an independent marketing problem, so the group ends up bidding against itself in the same city for the same service.
+This is the piece multi-brand groups usually skip. They treat each acquired site as an independent marketing problem, so the group ends up bidding against itself in the same city for the same service.
 
 ### 3. Fixed the technical floor
 
@@ -48,7 +48,7 @@ Lead forms, phone prominence, service page structure, trust signals, and the fri
 
 ## The result
 
-**Organic leads, FY2024 to FY2025: +78% year over year.**
+**Organic leads: +78% year over year.**
 
 I report leads rather than sessions for a reason. Traffic is a means; sessions can climb while leads fall if you are ranking for the wrong things. Leads are the number the owner of the business actually cares about, and it is the number that survives scrutiny.
 
@@ -58,7 +58,7 @@ I report leads rather than sessions for a reason. Traffic is a means; sessions c
 
 **Portfolio-level strategy, brand-level execution.** The unit of thinking was the group. The unit of doing was the individual brand and its market.
 
-**One accountable owner.** Thirty-eight sites, one person responsible, one standard applied everywhere. Consolidation only pays off when the marketing is consolidated too.
+**One accountable owner.** Dozens of sites, one person responsible, one standard applied everywhere. Consolidation only pays off when the marketing is consolidated too.
 
 ## How to tell whether you have this problem
 
@@ -78,7 +78,7 @@ If you run more than one brand site, check these honestly:
 
 Three or more, and the growth is already sitting in the portfolio — it just is not being collected.
 
-## If you are not a consolidator
+## If you run one brand
 
 The same playbook compresses down to one site: audit before you spend, fix the technical floor, be deliberate about internal links, then improve conversion on pages that already get traffic.
 

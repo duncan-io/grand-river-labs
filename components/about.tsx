@@ -112,7 +112,7 @@ export function AboutSections() {
             </p>
             <p>
               Then he went in-house. He built and leads the website team for a
-              group of 38 home service companies, and works across the
+              group of 35+ home service companies, and works across the
               marketing and lead operations around it: where leads come from,
               how calls get answered, how follow-up runs through the CRM, and
               whether the numbers tie back to booked jobs. Digital is his
