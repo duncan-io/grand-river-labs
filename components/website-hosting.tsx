@@ -2,12 +2,12 @@ import { BookCallLink } from "./book-call-link";
 import { HOSTING_MONTHLY_FROM, formatUsd } from "@/lib/pricing";
 import { Arrow } from "./icons";
 import { FaqSection } from "./faq-section";
-import "./wordpress-hosting.css";
+import "./website-hosting.css";
 
 const features = [
   {
-    title: "Managed WordPress servers",
-    copy: "Servers built and tuned for WordPress, kept current by us.",
+    title: "Managed servers",
+    copy: "Servers tuned for your site, whether it runs on WordPress, another CMS, or custom code, kept current by us.",
   },
   {
     title: "Daily automatic backups",
@@ -40,15 +40,15 @@ const features = [
 ];
 
 const hostingIncludes = [
-  "Managed WordPress servers",
+  "Managed servers",
   "Daily backups and one-click restores",
   "SSL, CDN, and caching",
   "Security, malware protection, and uptime monitoring",
   "A staging site for testing changes",
 ];
 
-const careIncludes = [
-  "WordPress core, plugin, and theme updates, tested on staging first",
+const managementIncludes = [
+  "Core, plugin, and theme updates (WordPress or your CMS), tested on staging first",
   "Fixes when something on the site breaks",
   "Small content edits: text, photos, hours, and the like",
 ];
@@ -64,15 +64,20 @@ const steps = [
   },
   {
     title: "We look after it",
-    copy: "Backups, security, and monitoring from day one. On the care plan, updates and fixes too.",
+    copy: "Backups, security, and monitoring from day one. On the management plan, updates and fixes too.",
   },
 ];
 
 export const faqs = [
   {
-    question: "What's the difference between Hosting and Hosting + Care?",
+    question: "What's the difference between Hosting and Hosting + Management?",
     answer:
-      "Hosting gives you fast, secure, backed-up WordPress hosting, and you or your team keep making changes to the site. Hosting + Care adds the upkeep: we apply WordPress core, plugin, and theme updates (tested on staging first), fix things when they break, and make small content edits when you ask.",
+      "Hosting gives you fast, secure, backed-up hosting, and you or your team keep making changes to the site. Hosting + Management adds the upkeep: we apply core, plugin, and theme updates (tested on staging first), fix things when they break, and make small content edits when you ask.",
+  },
+  {
+    question: "Does my site have to be on WordPress?",
+    answer:
+      "No. WordPress is what we typically use and recommend, but we can host and manage nearly any CMS, including custom-coded sites. On the call we'll look at what your site runs on and confirm the fit.",
   },
   {
     question: "Do I need to be a marketing client to host with you?",
@@ -87,10 +92,10 @@ export const faqs = [
   {
     question: "Can I switch plans later?",
     answer:
-      "Yes. Start with hosting and add care whenever you'd rather hand the updates and fixes to us.",
+      "Yes. Start with hosting and add website management whenever you'd rather hand the updates and fixes to us.",
   },
   {
-    question: "How much does WordPress hosting cost?",
+    question: "How much does website hosting cost?",
     answer: `Plans start as low as ${formatUsd(HOSTING_MONTHLY_FROM)}/month. On a 30-minute call we'll look at your site and confirm which plan fits.`,
   },
 ];
@@ -250,15 +255,17 @@ export function HostingSections() {
         </div>
         <div className="shell">
           <div className="mkt-hero__content">
-            <p className="eyebrow">WordPress hosting · Care plans</p>
+            <p className="eyebrow">Website hosting · Website management</p>
             <h1 className="mkt-hero__headline">
-              A fast, secure home for your WordPress site.
+              A fast, secure home for your website.
             </h1>
             <p className="mkt-hero__copy">
               Your website is where the leads land. We host it on managed
-              WordPress servers, back it up every day, and keep watch so it
-              stays up. Add a care plan and we&apos;ll handle the updates and
-              fixes too.
+              servers, back it up every day, and keep watch so it stays up.
+              Add website management and we&apos;ll handle the updates, fixes,
+              and edits too. WordPress is what we typically use and
+              recommend, but we work with nearly any CMS, custom-coded sites
+              included.
             </p>
             <div className="mkt-hero__actions">
               <BookCallLink className="button button-primary">
@@ -287,7 +294,7 @@ export function HostingSections() {
             <div>
               <p className="eyebrow">What&apos;s included</p>
               <h2 className="section-heading">
-                Everything a WordPress site needs to run well.
+                Everything a website needs to run well.
               </h2>
             </div>
             <p className="section-copy">
@@ -313,7 +320,7 @@ export function HostingSections() {
             <div>
               <p className="eyebrow">Plans</p>
               <h2 className="section-heading">
-                Just hosting, or hosting with care.
+                Just hosting, or hosting with management.
               </h2>
             </div>
             <p className="section-copy">
@@ -344,14 +351,14 @@ export function HostingSections() {
               </BookCallLink>
             </article>
             <article className="engagement-compare__card engagement-compare__card--us lead-pricing__card">
-              <p className="engagement-compare__label">Hosting + Care</p>
+              <p className="engagement-compare__label">Hosting + Management</p>
               <p className="engagement-compare__value">
                 Hosting
                 <span className="engagement-compare__period">, plus upkeep</span>
               </p>
               <ul className="lead-pricing__list">
                 <li>Everything in Hosting</li>
-                {careIncludes.map((item) => (
+                {managementIncludes.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
@@ -360,7 +367,7 @@ export function HostingSections() {
                 who keeps it running.
               </p>
               <a className="leak-next__link" href="#contact">
-                Ask about the care plan
+                Ask about website management
                 <Arrow />
               </a>
             </article>
@@ -416,7 +423,7 @@ export function HostingSections() {
         </div>
       </section>
 
-      <FaqSection faqs={faqs} heading="WordPress hosting, answered.">
+      <FaqSection faqs={faqs} heading="Website hosting, answered.">
         Anything else, we&apos;ll cover on the call.
       </FaqSection>
     </>

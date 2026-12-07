@@ -70,6 +70,11 @@ const nextConfig: NextConfig = {
       },
       { source: "/analytics", destination: "/lead-system", permanent: true },
       {
+        source: "/wordpress-hosting",
+        destination: "/website-hosting",
+        permanent: true,
+      },
+      {
         source: "/marketing-advisory/:slug*",
         destination: "/fractional-marketing-director/:slug*",
         permanent: true,

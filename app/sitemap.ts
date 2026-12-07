@@ -32,7 +32,7 @@ const staticPaths = [
   "/use-cases/insurance",
   "/use-cases/property-management",
   "/white-label",
-  "/wordpress-hosting",
+  "/website-hosting",
   "/work",
 ] as const;
 

@@ -33,10 +33,10 @@ export const leadQualificationNav = {
   summary: "Custom scoring and routing, built into your CRM.",
 } as const;
 
-export const wordpressHostingNav = {
-  label: "WordPress hosting",
-  href: "/wordpress-hosting",
-  summary: "Managed hosting, daily backups, optional care plans.",
+export const websiteHostingNav = {
+  label: "Website hosting",
+  href: "/website-hosting",
+  summary: "Managed hosting, backups, and optional website management.",
   price: `From ${formatUsd(HOSTING_MONTHLY_FROM)}/mo`,
 } as const;
 
@@ -44,7 +44,7 @@ export const wordpressHostingNav = {
 export const standaloneNav = [
   leadSystemNav,
   leadQualificationNav,
-  wordpressHostingNav,
+  websiteHostingNav,
 ] as const;
 
 export const whatWeDoNav = [directorNav, ...directorAreas] as const;
