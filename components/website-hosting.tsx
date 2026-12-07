@@ -1,7 +1,8 @@
 import { BookCallLink } from "./book-call-link";
-import { HOSTING_MONTHLY_FROM, formatUsd } from "@/lib/pricing";
+import { DIRECTOR_MONTHLY, HOSTING_MONTHLY_FROM, formatUsd } from "@/lib/pricing";
 import { Arrow } from "./icons";
 import { FaqSection } from "./faq-section";
+import { directorNav } from "./what-we-do-nav";
 import "./website-hosting.css";
 
 const features = [
@@ -50,21 +51,28 @@ const hostingIncludes = [
 const managementIncludes = [
   "Core, plugin, and theme updates (WordPress or your CMS), tested on staging first",
   "Fixes when something on the site breaks",
-  "Small content edits: text, photos, hours, and the like",
+  "Website changes: text, photos, pages, and day-to-day edits",
 ];
 
-const steps = [
+const managementAreas = [
   {
-    title: "Talk it through",
-    copy: "A 30-minute call about your site, who looks after it today, and which plan fits.",
+    tag: "Included",
+    title: "Website changes",
+    copy: "Send us what needs changing and we make it: new text and photos, updated services and prices, new pages from your site's existing layouts, forms, and the day-to-day edits that keep the site current.",
   },
   {
-    title: "We move it over",
-    copy: "We copy the site to our hosting and check it on staging before the domain is switched.",
+    tag: "Included",
+    title: "Updates and upkeep",
+    copy: "We keep the CMS, plugins, and theme current, test every update on staging first, and fix things when they break.",
   },
   {
-    title: "We look after it",
-    copy: "Backups, security, and monitoring from day one. On the management plan, updates and fixes too.",
+    tag: "Optional, paid",
+    title: "Consultation",
+    copy: `Want advice on what the site and the marketing around it should do? That's the fractional marketing director: a senior person who meets with you every week to set the plan. From ${formatUsd(DIRECTOR_MONTHLY)}/month.`,
+    link: {
+      label: `About the ${directorNav.label.toLowerCase()}`,
+      href: directorNav.href,
+    },
   },
 ];
 
@@ -72,12 +80,17 @@ export const faqs = [
   {
     question: "What's the difference between Hosting and Hosting + Management?",
     answer:
-      "Hosting gives you fast, secure, backed-up hosting, and you or your team keep making changes to the site. Hosting + Management adds the upkeep: we apply core, plugin, and theme updates (tested on staging first), fix things when they break, and make small content edits when you ask.",
+      "Hosting gives you fast, secure, backed-up hosting, and you or your team keep making changes to the site. Hosting + Management adds the upkeep: we apply core, plugin, and theme updates (tested on staging first), fix things when they break, and make website changes when you ask.",
   },
   {
     question: "Does my site have to be on WordPress?",
     answer:
       "No. WordPress is what we typically use and recommend, but we can host and manage nearly any CMS, including custom-coded sites. On the call we'll look at what your site runs on and confirm the fit.",
+  },
+  {
+    question: "Will you move my site over?",
+    answer:
+      "Yes, that's our job. We copy the site to our hosting, check it on staging, and switch the domain once it's ready, so the site keeps running the whole time.",
   },
   {
     question: "Do I need to be a marketing client to host with you?",
@@ -92,7 +105,7 @@ export const faqs = [
   {
     question: "Can I switch plans later?",
     answer:
-      "Yes. Start with hosting and add website management whenever you'd rather hand the updates and fixes to us.",
+      "Yes. Start with hosting and add website management whenever you'd rather hand the updates and website changes to us.",
   },
   {
     question: "How much does website hosting cost?",
@@ -257,7 +270,7 @@ export function HostingSections() {
           <div className="mkt-hero__content">
             <p className="eyebrow">Website hosting · Website management</p>
             <h1 className="mkt-hero__headline">
-              A fast, secure home for your website.
+              A fast, secure website, and someone to run it.
             </h1>
             <p className="mkt-hero__copy">
               Your website is where the leads land. We host it on managed
@@ -375,51 +388,34 @@ export function HostingSections() {
         </div>
       </section>
 
-      <section className="section gbp-flow hosting-flow" id="how-it-works">
+      <section className="section gbp-flow hosting-flow" id="management">
         <div className="shell">
           <div className="gbp-flow__top reveal">
             <div>
-              <p className="eyebrow">Getting started</p>
+              <p className="eyebrow">Website management</p>
               <h2 className="section-heading">
-                Moving your site over is our job.
+                What website management covers.
               </h2>
             </div>
             <p className="section-copy">
-              Three steps, and your site keeps running the whole time.
+              The day-to-day running of your site, handled for you.
             </p>
           </div>
-          <ol className="gbp-flow__steps reveal">
-            {steps.map((step, index) => (
-              <li className="gbp-flow__step" key={step.title}>
-                {index < steps.length - 1 ? (
-                  <span className="gbp-flow__connector" aria-hidden="true">
-                    <svg viewBox="0 0 80 24" fill="none">
-                      <path
-                        className="gbp-flow__connector-line"
-                        d="M4 12h64"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                        strokeDasharray="4 6"
-                      />
-                      <path
-                        d="M62 5.5 72 12l-10 6.5"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </span>
+          <ul className="gbp-flow__steps reveal">
+            {managementAreas.map((area) => (
+              <li className="gbp-flow__step" key={area.title}>
+                <span className="hosting-manage__tag">{area.tag}</span>
+                <h3>{area.title}</h3>
+                <p>{area.copy}</p>
+                {area.link ? (
+                  <a className="hosting-manage__link" href={area.link.href}>
+                    {area.link.label}
+                    <Arrow />
+                  </a>
                 ) : null}
-                <span className="gbp-flow__number">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3>{step.title}</h3>
-                <p>{step.copy}</p>
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
       </section>
 

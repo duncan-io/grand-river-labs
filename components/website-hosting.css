@@ -1,4 +1,4 @@
-/* —— WordPress hosting page —— */
+/* —— Website hosting page —— */
 .hosting-included {
   background: var(--surface);
 }
@@ -62,6 +62,29 @@
   .hosting-flow .gbp-flow__steps {
     grid-template-columns: repeat(3, 1fr);
   }
+}
+
+.hosting-manage__tag {
+  display: block;
+  margin-bottom: 1.5rem;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hosting-manage__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1.25rem;
+  color: var(--accent-dark);
+  font-weight: 650;
+}
+
+.hosting-manage__link:hover {
+  color: var(--accent);
 }
 
 @media (max-width: 1100px) {

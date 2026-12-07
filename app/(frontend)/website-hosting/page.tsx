@@ -18,7 +18,7 @@ const hostingJsonLd = {
       provider: providerJsonLd(),
       serviceType: "Managed website hosting",
       description:
-        "Managed website hosting with daily backups, SSL, CDN, caching, security and malware protection, uptime monitoring, and a staging site. Optional website management adds core, plugin, and theme updates, fixes, and small content edits. WordPress recommended; most other CMSs and custom-coded sites supported.",
+        "Managed website hosting with daily backups, SSL, CDN, caching, security and malware protection, uptime monitoring, and a staging site. Optional website management adds core, plugin, and theme updates, fixes, and website changes. WordPress recommended; most other CMSs and custom-coded sites supported.",
       areaServed: { "@type": "Country", name: "United States" },
       offers: {
         "@type": "Offer",
@@ -37,7 +37,7 @@ const hostingJsonLd = {
 export const metadata: Metadata = {
   alternates: { canonical: "/website-hosting" },
   title: "Website Hosting & Management | Grand River Labs",
-  description: `Managed website hosting with daily backups, SSL, CDN, security, and uptime monitoring. Add website management for updates, fixes, and small edits. WordPress or nearly any CMS. From ${formatUsd(HOSTING_MONTHLY_FROM)}/month.`,
+  description: `Managed website hosting with daily backups, SSL, CDN, security, and uptime monitoring. Add website management for updates, fixes, and website changes. WordPress or nearly any CMS. From ${formatUsd(HOSTING_MONTHLY_FROM)}/month.`,
 };
 
 export default function WebsiteHostingPage() {
