@@ -2124,7 +2124,7 @@ a {
 
 .lead-teaser__frame {
   position: relative;
-  max-height: 37.5rem;
+  max-height: 52rem;
   margin: 0;
   overflow: hidden;
   background: var(--surface);
@@ -2175,7 +2175,7 @@ a {
 
 .lead-teaser__kpis {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 0.875rem;
   margin: 0;
   padding: 0;
@@ -2222,6 +2222,10 @@ a {
   padding: 1.1rem 1.25rem;
   border: 1px solid var(--line);
   border-radius: 0.875rem;
+}
+
+.lead-teaser__panel--wide {
+  grid-column: 1 / -1;
 }
 
 .lead-teaser__panel-title {
@@ -2337,6 +2341,12 @@ a {
   margin-top: auto;
 }
 
+@media (max-width: 1100px) {
+  .lead-teaser__kpis {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 900px) {
   .lead-teaser__features,
   .lead-teaser__kpis {
@@ -2348,7 +2358,7 @@ a {
   }
 
   .lead-teaser__frame {
-    max-height: 52rem;
+    max-height: 60rem;
   }
 }
 
@@ -2371,8 +2381,13 @@ a {
     padding: 0.8rem;
   }
 
+  /* Drop the secondary columns so the wide tables fit a phone. */
+  .lead-teaser__col-extra {
+    display: none;
+  }
+
   .lead-teaser__frame {
-    max-height: 60rem;
+    max-height: 68rem;
   }
 }
 
@@ -4741,136 +4756,12 @@ a {
   }
 }
 
-/* With the Lead Monitoring System */
-.lq-pair__cards {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.lq-pair__card {
-  padding: clamp(1.5rem, 3vw, 2rem);
-  border: 1px solid rgba(16, 47, 47, 0.16);
-  border-radius: 1rem;
-  background: var(--surface);
-}
-
-.lq-pair__card--primary {
-  border: 1.5px solid var(--accent);
-}
-
-.lq-pair__kicker {
-  margin: 0 0 0.4rem;
-  color: var(--accent);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.lq-pair__card h3 {
-  margin: 0 0 0.75rem;
-  color: var(--accent-dark);
-  font-family: var(--font-fraunces), serif;
-  font-size: clamp(1.6rem, 2.4vw, 1.9rem);
-  font-weight: 580;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-}
-
-.lq-pair__card p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 1.02rem;
-  line-height: 1.65;
-}
-
-.lq-pair__link {
-  display: inline-flex;
-  min-height: 2.75rem;
-  align-items: center;
-  gap: 0.5rem;
-  margin-top: 0.75rem;
-  color: var(--accent-dark);
-  font-weight: 650;
-}
-
-.lq-pair__link:hover {
-  color: var(--accent);
-}
-
-.lq-pair__together {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
-  gap: 1.5rem 3rem;
-  align-items: start;
-  margin-top: 1rem;
-  padding: clamp(1.6rem, 3.5vw, 2.5rem);
-  border-radius: 1rem;
-  background: var(--accent-dark);
-  color: #fffdf4;
-}
-
-.lq-pair__together-title {
-  margin: 0;
-  font-family: var(--font-fraunces), serif;
-  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
-  font-weight: 560;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-}
-
-.lq-pair__benefits {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem 2rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.lq-pair__benefits li {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  padding-top: 1rem;
-  border-top: 1px solid rgba(255, 253, 244, 0.3);
-}
-
-.lq-pair__benefits strong {
-  font-size: 1.15rem;
-  font-weight: 650;
-}
-
-.lq-pair__benefits span {
-  color: #d9efeb;
-  font-size: 0.98rem;
-  line-height: 1.6;
-}
-
-@media (max-width: 900px) {
-
-  .lq-pair__cards,
-  .lq-pair__together {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 720px) {
-
-  .lq-pair__benefits {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* "Built into your stack" sections on the lead system pages. They reuse the
+/* "Built into your stack" section on the lead system page. It reuses the
    dashboard feature list, minus the margin it keeps above the dashboard frame. */
-.lead-system-stack,
-.lq-stack {
+.lead-system-stack {
   background: var(--surface);
 }
 
-.lead-system-stack .lead-teaser__features,
-.lq-stack .lead-teaser__features {
+.lead-system-stack .lead-teaser__features {
   margin-bottom: 0;
 }

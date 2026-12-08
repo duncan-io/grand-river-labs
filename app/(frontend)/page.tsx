@@ -13,7 +13,7 @@ import { getSiteUrl } from "@/lib/site";
 import { JsonLd } from "@/components/json-ld";
 
 const description =
-  "A fractional marketing director for roofers, remodelers and home improvement companies. Know which marketing dollars turn into booked jobs and what to do next. Lead monitoring and lead qualification systems are available on their own.";
+  "A fractional marketing director for roofers, remodelers and home improvement companies. Know which marketing dollars turn into booked jobs and what to do next. The Lead Attribution Dashboard is also available on its own.";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },

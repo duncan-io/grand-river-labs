@@ -58,7 +58,7 @@ const coverage: { label: string; href?: string; note: string }[] = [
     note: "Fast, consistent follow-up on every new lead.",
   },
   {
-    label: "Call tracking & Lead Monitoring System",
+    label: "Call tracking & Lead Attribution Dashboard",
     href: "/lead-system",
     note: "Every lead counted, from first call to booked job.",
   },

@@ -18,19 +18,11 @@ export const directorAreas = [
 ] as const;
 
 export const leadSystemNav = {
-  label: "Lead Monitoring System",
+  label: "Lead Attribution Dashboard",
   href: "/lead-system",
   description:
-    "A custom system we build into your existing CRM, ad accounts and analytics, showing real lead counts, cost per lead and per booked job, and how every vendor performs.",
-  summary: "Custom-built: cost per lead and booked job, by vendor.",
-} as const;
-
-export const leadQualificationNav = {
-  label: "Lead Qualification System",
-  href: "/lead-qualification",
-  description:
-    "A custom system built into your existing phone line, forms and CRM that answers every new lead fast, scores it, and books the best ones on the estimator's calendar.",
-  summary: "Custom scoring and routing, built into your CRM.",
+    "A custom dashboard built on your existing CRM, ad accounts and analytics. Our attribution model traces every lead to its source, then to the booked job and the revenue it brought in, across every location and brand.",
+  summary: "Every lead traced to booked jobs and revenue.",
 } as const;
 
 export const websiteHostingNav = {
@@ -43,7 +35,6 @@ export const websiteHostingNav = {
 /** Products sold on their own, without the fractional marketing director. */
 export const standaloneNav = [
   leadSystemNav,
-  leadQualificationNav,
   websiteHostingNav,
 ] as const;
 

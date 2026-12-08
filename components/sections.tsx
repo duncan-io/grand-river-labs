@@ -8,7 +8,6 @@ import { AUDIT_FEE, DIRECTOR_MONTHLY, formatUsd } from "@/lib/pricing";
 import {
   directorNav,
   industriesNav,
-  leadQualificationNav,
   leadSystemNav,
 } from "./what-we-do-nav";
 import { Arrow } from "./icons";
@@ -77,13 +76,8 @@ const moreOffers: Offer[] = [
   },
   {
     title: leadSystemNav.label,
-    copy: "Cost per lead and per booked job, for every vendor.",
+    copy: "Every lead traced to a booked job and revenue, by source.",
     href: leadSystemNav.href,
-  },
-  {
-    title: leadQualificationNav.label,
-    copy: "A fast reply and a score for every new lead.",
-    href: leadQualificationNav.href,
   },
 ];
 

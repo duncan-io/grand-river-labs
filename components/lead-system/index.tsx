@@ -13,9 +13,13 @@ import {
   teaserTabs,
   teaserKpis,
   teaserSources,
+  locationRows,
+  locationTotal,
+  locationPoints,
   faqs,
 } from "./content";
 import { LeadSystemHeroScene } from "./scene";
+import { RevenueFunnel } from "./revenue-funnel";
 import { VendorGapChart } from "./vendor-gap-chart";
 export { faqs } from "./content";
 
@@ -28,16 +32,16 @@ export function LeadSystemSections() {
         </div>
         <div className="shell">
           <div className="mkt-hero__content">
-            <p className="eyebrow">Lead Monitoring System · Home services</p>
+            <p className="eyebrow">Lead Attribution Dashboard · Home services</p>
             <h1 className="mkt-hero__headline">
-              Know what a booked job really costs you, source by source.
+              See which leads turn into money, source by source.
             </h1>
             <p className="mkt-hero__copy">
-              A custom system we build into the tools you already use: your
-              analytics, ad accounts, and CRM. We do the hard setup, then blend
-              the data with our own attribution model, so you can see what
-              every lead really cost and put budget behind the sources that
-              book jobs.
+              A custom dashboard built on the tools you already use: your
+              analytics, ad accounts, and CRM. Our attribution model follows
+              every lead from its source to the booked job and the sale, so you
+              can see what each source really costs, what it really earns, and
+              put budget behind the ones that pay.
             </p>
             <div className="mkt-hero__actions">
               <BookCallLink className="button button-primary">
@@ -50,8 +54,8 @@ export function LeadSystemSections() {
             </div>
             <ul className="mkt-hero__facts">
               <li>Lead counts verified against your CRM</li>
-              <li>Cost per lead and per booked job, by source</li>
-              <li>Built into your existing CRM and ad accounts</li>
+              <li>Cost per booked job and revenue, by source</li>
+              <li>One view across every location and brand</li>
             </ul>
           </div>
         </div>
@@ -86,6 +90,26 @@ export function LeadSystemSections() {
         </div>
       </section>
 
+      <section className="section lead-system-revenue" id="lead-to-revenue">
+        <div className="shell">
+          <div className="lead-system-flow__top reveal">
+            <div>
+              <p className="eyebrow">Attribution</p>
+              <h2 className="section-heading">
+                From the first call to the revenue it earned.
+              </h2>
+            </div>
+            <p className="section-copy">
+              Cost per lead stops at the phone call. We follow each lead to the
+              booked job and the sale, so every source is judged on what it
+              earned. Revenue needs your CRM to record when a job sells and
+              what it&apos;s worth.
+            </p>
+          </div>
+          <RevenueFunnel />
+        </div>
+      </section>
+
       <section className="section lead-system-flow" id="how-it-works">
         <div className="shell">
           <div className="lead-system-flow__top reveal">
@@ -102,7 +126,8 @@ export function LeadSystemSections() {
               <Link href="/lead-leak-audit">lead leak audit</Link> finds what&apos;s
               broken, the{" "}
               <Link href="/fractional-marketing-director">director</Link> acts
-              on the numbers, and the Lead Monitoring System is where they come from.
+              on the numbers, and the Lead Attribution Dashboard is where they
+              come from.
             </p>
           </div>
           <ol className="lead-system-flow__steps reveal">
@@ -172,12 +197,12 @@ export function LeadSystemSections() {
             <div>
               <p className="eyebrow">The dashboard</p>
               <h2 className="section-heading">
-                The numbers that matter, in one view.
+                Leads, jobs, and revenue, in one view.
               </h2>
             </div>
             <p className="section-copy">
-              Updated daily, checked against your CRM, and the same for every
-              vendor.
+              Updated daily, checked against your CRM, and counted the same way
+              for every source, vendor, and location.
             </p>
           </div>
 
@@ -214,15 +239,24 @@ export function LeadSystemSections() {
               </ul>
 
               <div className="lead-teaser__panels">
-                <div className="lead-teaser__panel">
-                  <p className="lead-teaser__panel-title">Lead sources</p>
+                <div className="lead-teaser__panel lead-teaser__panel--wide">
+                  <p className="lead-teaser__panel-title">
+                    Lead sources · lead to revenue
+                  </p>
                   <table className="lead-teaser__table">
                     <thead>
                       <tr>
                         <th scope="col">Source</th>
                         <th scope="col">Leads</th>
                         <th scope="col">Booked</th>
-                        <th scope="col">Per job</th>
+                        <th scope="col">Sold</th>
+                        <th scope="col">Revenue</th>
+                        <th scope="col" className="lead-teaser__col-extra">
+                          Per booked job
+                        </th>
+                        <th scope="col" className="lead-teaser__col-extra">
+                          Return
+                        </th>
                       </tr>
                     </thead>
                     <tbody>
@@ -231,7 +265,10 @@ export function LeadSystemSections() {
                           <th scope="row">{row.source}</th>
                           <td>{row.leads}</td>
                           <td>{row.booked}</td>
-                          <td>{row.cpb}</td>
+                          <td>{row.sold}</td>
+                          <td className="lead-teaser__verified">{row.revenue}</td>
+                          <td className="lead-teaser__col-extra">{row.cpb}</td>
+                          <td className="lead-teaser__col-extra">{row.roas}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -268,6 +305,27 @@ export function LeadSystemSections() {
                     </tbody>
                   </table>
                 </div>
+                <div className="lead-teaser__panel">
+                  <p className="lead-teaser__panel-title">Locations · revenue</p>
+                  <table className="lead-teaser__table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Location</th>
+                        <th scope="col">Close rate</th>
+                        <th scope="col">Revenue</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {locationRows.map((row) => (
+                        <tr key={row.location}>
+                          <th scope="row">{row.location}</th>
+                          <td>{row.close}</td>
+                          <td className="lead-teaser__verified">{row.revenue}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               </div>
             </div>
 
@@ -279,6 +337,91 @@ export function LeadSystemSections() {
               </BookCallLink>
             </div>
           </figure>
+        </div>
+      </section>
+
+      <section className="section lead-system-locations" id="locations">
+        <div className="shell">
+          <div className="lead-system-flow__top reveal">
+            <div>
+              <p className="eyebrow">Multi-location views</p>
+              <h2 className="section-heading">
+                Several locations, brands, or businesses? One view.
+              </h2>
+            </div>
+            <p className="section-copy">
+              If you run more than one location, brand, or company, each gets
+              its own view and the portfolio gets a combined one, all counted
+              the same way.
+            </p>
+          </div>
+          <div className="lead-locations reveal">
+            <ul className="lead-locations__points">
+              {locationPoints.map((point) => (
+                <li key={point.title}>
+                  <strong>{point.title}</strong>
+                  <span>{point.copy}</span>
+                </li>
+              ))}
+            </ul>
+            <figure className="lead-locations__panel">
+              <figcaption className="lead-gap__title">
+                Lakeshore Roofing by location, October · sample data
+              </figcaption>
+              <table className="lead-teaser__table lead-locations__table">
+                <thead>
+                  <tr>
+                    <th scope="col">Location</th>
+                    <th scope="col">Leads</th>
+                    <th scope="col" className="lead-teaser__col-extra">
+                      Booked
+                    </th>
+                    <th scope="col" className="lead-teaser__col-extra">
+                      Per booked job
+                    </th>
+                    <th scope="col">Close rate</th>
+                    <th scope="col">Revenue</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {locationRows.map((row) => (
+                    <tr
+                      key={row.location}
+                      className={
+                        row.location === "Kalamazoo"
+                          ? "lead-locations__flag"
+                          : undefined
+                      }
+                    >
+                      <th scope="row">{row.location}</th>
+                      <td>{row.leads}</td>
+                      <td className="lead-teaser__col-extra">{row.booked}</td>
+                      <td className="lead-teaser__col-extra">{row.cpb}</td>
+                      <td>{row.close}</td>
+                      <td>{row.revenue}</td>
+                    </tr>
+                  ))}
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <th scope="row">{locationTotal.location}</th>
+                    <td>{locationTotal.leads}</td>
+                    <td className="lead-teaser__col-extra">
+                      {locationTotal.booked}
+                    </td>
+                    <td className="lead-teaser__col-extra">{locationTotal.cpb}</td>
+                    <td>{locationTotal.close}</td>
+                    <td>{locationTotal.revenue}</td>
+                  </tr>
+                </tfoot>
+              </table>
+              <p className="lead-locations__note">
+                Kalamazoo books jobs at about the same cost as the other two,
+                but closes one in four. That&apos;s a sales question, not a
+                reason to cut its budget.
+              </p>
+            </figure>
+          </div>
         </div>
       </section>
 
@@ -297,18 +440,22 @@ export function LeadSystemSections() {
           </div>
           <div className="engagement-compare leak-next__options reveal">
             <article className="engagement-compare__card lead-pricing__card">
-              <p className="engagement-compare__label">Lead Monitoring System</p>
+              <p className="engagement-compare__label">
+                Lead Attribution Dashboard
+              </p>
               <p className="engagement-compare__value">
                 Build fee
                 <span className="engagement-compare__period"> + monthly</span>
               </p>
               <ul className="lead-pricing__list">
                 <li>We build and verify the tracking and the dashboard</li>
+                <li>Attribution from lead to booked job and revenue</li>
+                <li>Views for each location, brand, or business</li>
                 <li>Monthly scorecard and a quarterly review</li>
                 <li>Daily checks on forms, calls, and ad accounts</li>
               </ul>
               <p className="engagement-compare__note">
-                Scoped on the demo to your sources and vendors.
+                Scoped on the demo to your sources, vendors, and locations.
               </p>
               <BookCallLink className="button button-primary">
                 Book a demo

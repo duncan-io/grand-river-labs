@@ -24,7 +24,6 @@ const staticPaths = [
   "/fractional-marketing-director/contractors",
   "/lead-leak-audit",
   "/lead-system",
-  "/lead-qualification",
   "/marketing-automation",
   "/use-cases",
   "/use-cases/accounting",
